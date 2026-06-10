@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooleche S.A. | El Corazón Cooperativo de Panamá</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cooleche: {
+                            blue: '#0F4C81',
+                            green: '#2E7D32',
+                            lightgreen: '#E8F5E9',
+                            lightblue: '#E3F2FD',
+                            dark: '#1B2A4A',
+                            accent: '#FBC02D'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#2e7d32 0.5px, transparent 0.5px), radial-gradient(#2e7d32 0.5px, #f8fafc 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.04;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-header border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-cooleche-blue to-cooleche-green rounded-xl flex items-center justify-center text-white shadow-md shadow-cooleche-blue/20">
+                        <i class="fa-solid fa-cow text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-cooleche-blue block leading-none">COOLECHE</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-cooleche-green">Cooperativa R.L.</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-semibold text-cooleche-dark hover:text-cooleche-green transition-colors">Inicio</a>
+                    <a href="#identidad" class="text-sm font-semibold text-cooleche-dark hover:text-cooleche-green transition-colors">Identidad</a>
+                    <a href="#historia" class="text-sm font-semibold text-cooleche-dark hover:text-cooleche-green transition-colors">Nuestra Historia</a>
+                    <a href="#simulador" class="text-sm font-semibold text-cooleche-dark hover:text-cooleche-green transition-colors">Impacto Cooperativo</a>
+                    <a href="#sucursales" class="text-sm font-semibold text-cooleche-dark hover:text-cooleche-green transition-colors">Presencia</a>
+                </nav>
+
+                <!-- Action Button & Mobile Menu Trigger -->
+                <div class="flex items-center gap-4">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-cooleche-green hover:bg-emerald-700 text-white text-sm font-bold rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-envelope"></i> Contáctenos
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden text-cooleche-dark hover:text-cooleche-green p-2 focus:outline-none" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-6 space-y-3 shadow-inner">
+            <a href="#inicio" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-cooleche-lightgreen hover:text-cooleche-green transition-colors">Inicio</a>
+            <a href="#identidad" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-cooleche-lightgreen hover:text-cooleche-green transition-colors">Identidad y Pilares</a>
+            <a href="#historia" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-cooleche-lightgreen hover:text-cooleche-green transition-colors">Nuestra Historia</a>
+            <a href="#simulador" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-cooleche-lightgreen hover:text-cooleche-green transition-colors">Impacto Cooperativo</a>
+            <a href="#sucursales" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-cooleche-lightgreen hover:text-cooleche-green transition-colors">Nuestra Presencia</a>
+            <a href="#contacto" onclick="toggleMenu()" class="block text-center px-4 py-3 bg-cooleche-blue hover:bg-blue-800 text-white font-bold rounded-lg transition-colors">Contacto</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: BRAND FOCUS (RESTORED) -->
+    <section id="inicio" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-gradient-to-b from-blue-50 to-white">
+        <div class="absolute inset-0 hero-pattern z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-cooleche-lightgreen border border-emerald-200/50 px-4 py-1.5 rounded-full text-cooleche-green text-sm font-semibold shadow-sm">
+                        <i class="fa-solid fa-handshake"></i> Más de medio siglo uniendo al campo panameño
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cooleche-dark tracking-tight leading-tight">
+                        La fuerza que impulsa <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cooleche-blue to-cooleche-green">la vida y el agro</span> en Panamá
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
+                        COOLECHE R.L. no es solo una marca; es el corazón del cooperativismo nacional. Somos el motor socioeconómico de miles de familias productoras que, con esfuerzo y solidaridad, transforman el campo en la principal fuente de salud de nuestro país.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#identidad" class="w-full sm:w-auto text-center px-8 py-4 bg-cooleche-blue hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg shadow-cooleche-blue/20 hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                            Descubrir Nuestra Identidad <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="#historia" class="w-full sm:w-auto text-center px-8 py-4 bg-white border-2 border-slate-200 hover:border-cooleche-green text-slate-700 hover:text-cooleche-green font-bold rounded-xl transition-all">
+                            Nuestra Historia
+                        </a>
+                    </div>
+
+                    <!-- Brand Trust indicators -->
+                    <div class="pt-8 border-t border-slate-200/60 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-2xl font-bold text-cooleche-blue">1968</span>
+                            <span class="text-xs text-slate-500 font-medium">Año de Fundación</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-cooleche-blue">100%</span>
+                            <span class="text-xs text-slate-500 font-medium">Capital Cooperativo</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-cooleche-blue">1,200+</span>
+                            <span class="text-xs text-slate-500 font-medium">Asociados Unidos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual: Brand Pride Banner -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-cooleche-green to-cooleche-blue rounded-3xl blur-2xl opacity-10"></div>
+                    <div class="relative bg-white border border-slate-100 rounded-3xl p-6 shadow-xl">
+                        <!-- Brand lifestyle image -->
+                        <div class="overflow-hidden rounded-2xl bg-slate-100 aspect-[4/3] relative group">
+                            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Fincas verdes de Chiriquí y ganaderos cooperados de Cooleche" 
+                                 class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700"
+                                 onerror="this.src='https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&q=80&w=800'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cooleche-dark/70 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <span class="bg-cooleche-accent text-slate-900 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Identidad Chiricana</span>
+                                <p class="text-base font-bold mt-1">Soberanía alimentaria y orgullo de nuestra tierra.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Feature box about Cooleche Brand -->
+                        <div class="mt-6 p-4 bg-cooleche-lightgreen rounded-xl flex items-center gap-4">
+                            <div class="w-12 h-12 bg-cooleche-green rounded-full flex items-center justify-center text-white shrink-0">
+                                <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cooleche-dark text-sm">Sello de Desarrollo Social</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">La marca que reinvierte sus excedentes directamente en el crecimiento y bienestar de la comunidad rural de Panamá.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE MISSION & VALUES (WHO IS COOLECHE) -->
+    <section id="identidad" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cooleche-green font-bold uppercase tracking-wider text-sm block mb-2">¿Quiénes Somos?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cooleche-dark">Una marca arraigada a la identidad nacional</h2>
+                <p class="text-slate-600 mt-4 text-lg">
+                    COOLECHE R.L. es una Cooperativa de Servicios Múltiples de derecho privado y capital variable, regida por los más altos principios de ayuda mutua, esfuerzo propio y responsabilidad social.
+                </p>
+            </div>
+
+            <!-- Brand Pillars Tabs -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="p-8 bg-slate-50 border border-slate-100 rounded-2xl hover:shadow-xl hover:bg-white hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-cooleche-lightblue text-cooleche-blue rounded-xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-cooleche-dark mb-3">La Misión de la Marca</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Mejorar continuamente las condiciones socioeconómicas, tecnológicas y culturales de nuestros asociados mediante servicios múltiples oportunos, garantizando el desarrollo del sector primario y la seguridad alimentaria de Panamá.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="p-8 bg-slate-50 border border-slate-100 rounded-2xl hover:shadow-xl hover:bg-white hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-cooleche-lightgreen text-cooleche-green rounded-xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-cooleche-dark mb-3">La Visión Hacia el Futuro</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Ser reconocidos como el modelo cooperativo agropecuario de referencia en América Latina, liderando procesos de innovación, ganadería climáticamente inteligente, y el bienestar absoluto de las comunidades que nos dan vida.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="p-8 bg-slate-50 border border-slate-100 rounded-2xl hover:shadow-xl hover:bg-white hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-yellow-50 text-amber-500 rounded-xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-cooleche-dark mb-3">El Valor de la Cooperación</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Creemos fielmente en la solidaridad, la transparencia administrativa, la igualdad de derechos de nuestros asociados, el cuidado ambiental y la educación continua de la familia ganadera.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Brand Philosophy CTA Banner -->
+            <div class="mt-16 bg-gradient-to-r from-cooleche-blue to-cooleche-dark rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-xl">
+                <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-12 translate-y-12">
+                    <i class="fa-solid fa-handshake-angle text-[240px]"></i>
+                </div>
+                <div class="relative z-10 max-w-4xl">
+                    <span class="bg-cooleche-green/50 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">El Sello de la Cooperación</span>
+                    <h3 class="text-2xl md:text-3xl font-bold mt-4 leading-tight">¿Qué significa consumir o trabajar con COOLECHE?</h3>
+                    <p class="text-slate-200 mt-3 text-sm md:text-base leading-relaxed">
+                        Significa respaldar un ecosistema justo donde el productor recibe un pago digno por su materia prima, se generan cientos de empleos directos en el interior del país, y se promueve el relevo generacional en la ganadería nacional. Detrás de nuestra marca está el sustento de miles de hogares panameños.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SECTION: OUR BRAND TIMELINE -->
+    <section id="historia" class="py-20 bg-slate-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cooleche-blue font-bold uppercase tracking-wider text-sm block mb-2">Tradición y Legado</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cooleche-dark">Nuestra Historia Interactiva</h2>
+                <p class="text-slate-600 mt-4 text-lg">
+                    Conoce los hitos clave que forjaron la marca agrícola más sólida y respetable de la República de Panamá.
+                </p>
+            </div>
+
+            <!-- Timeline Navigator -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Nav: Years Selection -->
+                <div class="lg:col-span-4 space-y-3">
+                    <button onclick="selectTimeline(0)" id="tl-btn-0" class="timeline-btn w-full text-left p-5 rounded-2xl border-2 border-cooleche-blue bg-white shadow-md transition-all flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cooleche-lightblue text-cooleche-blue flex items-center justify-center font-extrabold text-lg">1968</div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">La Fundación de la Alianza</h4>
+                            <span class="text-xs text-cooleche-blue font-semibold">El origen de un gran sueño</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectTimeline(1)" id="tl-btn-1" class="timeline-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:border-cooleche-blue/50 transition-all flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center font-extrabold text-lg">1985</div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">Expansión Agropecuaria</h4>
+                            <span class="text-xs text-slate-500 font-semibold">Nacen los primeros almacenes</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectTimeline(2)" id="tl-btn-2" class="timeline-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:border-cooleche-blue/50 transition-all flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center font-extrabold text-lg">2005</div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">Industrialización del Concentrado</h4>
+                            <span class="text-xs text-slate-500 font-semibold">Nutrición de clase mundial</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectTimeline(3)" id="tl-btn-3" class="timeline-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:border-cooleche-blue/50 transition-all flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center font-extrabold text-lg">AHO</div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">Liderazgo y Sostenibilidad</h4>
+                            <span class="text-xs text-slate-500 font-semibold">Tecnología y ecología unidas</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Right Display: Visual Milestones Card -->
+                <div class="lg:col-span-8 bg-white rounded-3xl p-8 border border-slate-200 shadow-xl min-h-[400px] flex flex-col justify-between">
+                    <div id="timeline-content-area" class="space-y-6">
+                        <!-- Content loaded dynamically via JS -->
+                        <span class="bg-cooleche-lightgreen text-cooleche-green text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Fundación</span>
+                        <h3 class="text-3xl font-extrabold text-cooleche-dark">1968: El nacimiento del motor cooperativo</h3>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            En un esfuerzo histórico por regularizar la comercialización de la leche en la provincia de Chiriquí y proteger el sustento del productor, un selecto grupo de ganaderos visionarios fundó la Cooperativa de Productores de Leche de Panamá. Se inicia bajo el lema del apoyo mutuo y la solidaridad.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 border-t border-slate-100 pt-6">
+                            <div>
+                                <span class="block text-xs text-slate-400 font-medium">Sede Inicial</span>
+                                <span class="font-bold text-slate-700 text-sm">David, Provincia de Chiriquí</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-medium">Impacto Original</span>
+                                <span class="font-bold text-slate-700 text-sm">Estabilidad de precios para el sector</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Tradición ininterrumpida de marca</span>
+                        <a href="#contacto" class="text-cooleche-blue hover:text-cooleche-green text-sm font-bold flex items-center gap-1.5 transition-colors">
+                            Saber más de nuestra historia <i class="fa-solid fa-circle-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND SOCIAL IMPACT IN NUMBERS -->
+    <section class="py-20 bg-gradient-to-br from-slate-900 via-cooleche-dark to-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 hero-pattern opacity-10 z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Info Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-emerald-400 font-bold uppercase tracking-wider text-sm block">Huella y Transcendencia</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">El Impacto de la Marca Cooleche en Cifras</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        No medimos nuestro éxito solo en balances económicos, sino en el bienestar palpable que generamos en las zonas rurales del país. Cooleche es el soporte directo de la infraestructura agroalimentaria panameña.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 text-xs text-slate-300">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>100% Capital Nacional</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-slate-300">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Modelo de Gobernabilidad Justo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Right -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Stat Card 1 -->
+                    <div class="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-300 rounded-xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-hands-holding-circle"></i>
+                        </div>
+                        <span class="block text-3xl font-extrabold text-white">1,200+</span>
+                        <span class="block text-sm font-bold text-slate-200 mt-1">Asociados Cooperativistas</span>
+                        <p class="text-xs text-slate-400 mt-2">Familias rurales dueñas del destino y capital de la cooperativa.</p>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div class="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-blue-500/20 text-blue-300 rounded-xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <span class="block text-3xl font-extrabold text-white">450+</span>
+                        <span class="block text-sm font-bold text-slate-200 mt-1">Empleados Directos</span>
+                        <p class="text-xs text-slate-400 mt-2">Colaboradores calificados que sostienen la red de servicios en todo el país.</p>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div class="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-yellow-500/20 text-yellow-300 rounded-xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-cow"></i>
+                        </div>
+                        <span class="block text-3xl font-extrabold text-white">75 Millones</span>
+                        <span class="block text-sm font-bold text-slate-200 mt-1">De Litros Anuales</span>
+                        <p class="text-xs text-slate-400 mt-2">De leche de la más alta calidad recolectada y comercializada de forma justa.</p>
+                    </div>
+
+                    <!-- Stat Card 4 -->
+                    <div class="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-rose-500/20 text-rose-300 rounded-xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="block text-3xl font-extrabold text-white">10,000+</span>
+                        <span class="block text-sm font-bold text-slate-200 mt-1">Horas de Capacitación</span>
+                        <p class="text-xs text-slate-400 mt-2">Entregadas anualmente a familias ganaderas sobre ecología y sostenibilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND INTERACTIVE TOOL: COOPERATIVE ADVANTAGES SIMULATOR -->
+    <section id="simulador" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-50 to-cooleche-lightgreen border border-emerald-100 rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Text Info -->
+                    <div class="lg:col-span-5 space-y-4 text-slate-800">
+                        <div class="inline-flex items-center gap-1.5 bg-cooleche-green text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                            <i class="fa-solid fa-calculator"></i> Simulador de Valor
+                        </div>
+                        <h2 class="text-3xl font-extrabold tracking-tight text-cooleche-dark">¿Cómo ayuda Cooleche a sus productores?</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Utiliza nuestro simulador interactivo para ver el impacto estimado en ahorro y el valor que un productor agropecuario adquiere anualmente al estar amparado bajo la marca y modelo cooperativo de Cooleche.
+                        </p>
+                        <div class="space-y-2 pt-2 text-xs text-slate-500">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-cooleche-green"></i>
+                                <span>Ahorro corporativo en compras masivas conjuntas.</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-cooleche-green"></i>
+                                <span>Valorización de la asistencia técnica gratuita del campo.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Card -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 md:p-8 border border-slate-150 text-slate-800 shadow-lg">
+                        <div class="space-y-6">
+                            <!-- Input 1 -->
+                            <div>
+                                <label for="sim-asociados" class="block text-sm font-bold text-slate-700 mb-2">Tamaño Estimado del Hato Ganadero (Cabezas)</label>
+                                <div class="relative rounded-lg shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-cow"></i>
+                                    </div>
+                                    <input type="number" id="sim-asociados" min="10" max="1000" value="40" oninput="calculateCooperativeImpact()"
+                                        class="block w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-green focus:border-transparent text-slate-800 placeholder-slate-400 font-semibold">
+                                </div>
+                            </div>
+
+                            <!-- Input 2 -->
+                            <div>
+                                <label for="sim-compras" class="block text-sm font-bold text-slate-700 mb-2">Presupuesto Estimado Mensual en Insumos ($ USD)</label>
+                                <div class="relative rounded-lg shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-wallet"></i>
+                                    </div>
+                                    <input type="number" id="sim-compras" min="100" max="50000" value="1200" oninput="calculateCooperativeImpact()"
+                                        class="block w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-green focus:border-transparent text-slate-800 placeholder-slate-400 font-semibold">
+                                </div>
+                            </div>
+
+                            <!-- Simulator results -->
+                            <div class="bg-cooleche-lightgreen/50 rounded-xl p-6 border border-cooleche-green/20 space-y-4">
+                                <span class="text-xs uppercase tracking-wider text-cooleche-green font-bold block text-center">Beneficio & Valor Anual Generado</span>
+                                <div class="grid grid-cols-2 gap-4 text-center">
+                                    <div class="bg-white rounded-lg p-3 shadow-sm border border-slate-100">
+                                        <span id="ahorro-compras" class="block text-2xl font-extrabold text-cooleche-blue">$1,440</span>
+                                        <span class="text-[10px] text-slate-500 uppercase font-bold">Ahorro en Insumos</span>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm border border-slate-100">
+                                        <span id="valor-asistencia" class="block text-2xl font-extrabold text-cooleche-green">$1,200</span>
+                                        <span class="text-[10px] text-slate-500 uppercase font-bold">Asesoría Técnica Gratuita</span>
+                                    </div>
+                                </div>
+                                <div class="text-center pt-2">
+                                    <span class="text-xs text-slate-500">Ahorro y valor total estimado: <span id="valor-total" class="font-extrabold text-cooleche-dark">$2,640</span> al año.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GEOGRAPHIC BRAND FOOTPRINT -->
+    <section id="sucursales" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cooleche-green font-bold uppercase tracking-wider text-sm block mb-2">Nuestra Red de Apoyo</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cooleche-dark">Presencia en Todo el Territorio</h2>
+                <p class="text-slate-600 mt-4 text-lg">
+                    Llegamos donde el productor nos necesita. Contamos con almacenes, centros de acopio de leche y oficinas técnicas estratégicamente ubicadas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Location selector -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/60 shadow-md space-y-4">
+                    <h3 class="text-lg font-bold text-cooleche-dark border-b border-slate-100 pb-3">Nuestras Oficinas y Almacenes</h3>
+                    
+                    <div class="space-y-3 max-h-[400px] overflow-y-auto pr-2" id="branches-list">
+                        <!-- Location 1 -->
+                        <div onclick="selectBranch(0)" id="branch-0" class="branch-item p-4 rounded-xl border-2 border-cooleche-blue bg-cooleche-lightblue/30 cursor-pointer transition-all">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-cooleche-dark text-base">Casa Matriz (David, Chiriquí)</h4>
+                                <span class="bg-cooleche-blue text-white text-[10px] font-bold px-2 py-0.5 rounded">Principal</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-cooleche-blue"></i> Ave. Obaldía, David, Chiriquí, Panamá</p>
+                            <p class="text-xs text-slate-600 mt-1 font-semibold"><i class="fa-solid fa-phone"></i> +507 775-4411</p>
+                        </div>
+
+                        <!-- Location 2 -->
+                        <div onclick="selectBranch(1)" id="branch-1" class="branch-item p-4 rounded-xl border border-slate-200 hover:border-cooleche-blue cursor-pointer transition-all">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-cooleche-dark text-base">Bugaba (La Concepción)</h4>
+                                <span class="bg-cooleche-green text-white text-[10px] font-bold px-2 py-0.5 rounded">Agro</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-cooleche-green"></i> Vía Boquerón, Bugaba, Chiriquí</p>
+                            <p class="text-xs text-slate-600 mt-1 font-semibold"><i class="fa-solid fa-phone"></i> +507 770-5231</p>
+                        </div>
+
+                        <!-- Location 3 -->
+                        <div onclick="selectBranch(2)" id="branch-2" class="branch-item p-4 rounded-xl border border-slate-200 hover:border-cooleche-blue cursor-pointer transition-all">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-cooleche-dark text-base">Bajo Boquete</h4>
+                                <span class="bg-cooleche-green text-white text-[10px] font-bold px-2 py-0.5 rounded">Soporte</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-cooleche-green"></i> Bajo Boquete, Chiriquí, Panamá</p>
+                            <p class="text-xs text-slate-600 mt-1 font-semibold"><i class="fa-solid fa-phone"></i> +507 720-1120</p>
+                        </div>
+
+                        <!-- Location 4 -->
+                        <div onclick="selectBranch(3)" id="branch-3" class="branch-item p-4 rounded-xl border border-slate-200 hover:border-cooleche-blue cursor-pointer transition-all">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-cooleche-dark text-base">Frontera (Paso Canoas)</h4>
+                                <span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">Fronterizo</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-amber-500"></i> Entrada a Paso Canoas, Chiriquí</p>
+                            <p class="text-xs text-slate-600 mt-1 font-semibold"><i class="fa-solid fa-phone"></i> +507 727-4011</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive map representation -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/60 shadow-md h-full flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-cooleche-dark mb-4">Información del Centro de Apoyo</h3>
+                        
+                        <div class="w-full h-72 bg-blue-50 rounded-xl relative overflow-hidden border border-slate-100 flex items-center justify-center">
+                            <!-- Visual mock elements resembling a map of Chiriquí / Panama -->
+                            <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800')"></div>
+                            <div class="absolute inset-0 bg-gradient-to-tr from-slate-100/90 via-slate-50/50 to-transparent"></div>
+                            
+                            <!-- Interactive Pin -->
+                            <div class="absolute top-1/2 left-1/3 transform -translate-y-1/2 -translate-x-1/2 text-center">
+                                <div class="w-8 h-8 bg-cooleche-blue text-white rounded-full flex items-center justify-center animate-bounce shadow-lg">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <span class="bg-cooleche-dark text-white text-[10px] font-bold px-2 py-0.5 rounded shadow mt-1 inline-block" id="map-pin-label">Casa Matriz</span>
+                            </div>
+
+                            <!-- Decorative map lines -->
+                            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 0 100 Q 150 120 300 80 T 600 200" fill="none" stroke="#0F4C81" stroke-width="4"></path>
+                                <path d="M 100 0 Q 120 150 80 300 T 200 600" fill="none" stroke="#2E7D32" stroke-width="3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-700 text-sm">Horario de Operación:</h4>
+                                <p class="text-xs text-slate-600 mt-1" id="branch-hours">Lunes a Viernes: 7:30 AM - 5:00 PM<br>Sábados: 7:30 AM - 12:00 PM</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700 text-sm">Servicios Disponibles:</h4>
+                                <p class="text-xs text-slate-600 mt-1" id="branch-services">✓ Tienda Agropecuaria Completa<br>✓ Asesoría Técnica Veterinaria<br>✓ Despacho de Concentrados y Silo<br>✓ Oficinas Administrativas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <span class="text-xs text-slate-500">¿Deseas visitar nuestras oficinas?</span>
+                        <a href="https://maps.google.com" target="_blank" class="w-full sm:w-auto text-center px-5 py-2.5 bg-cooleche-blue hover:bg-blue-800 text-white font-bold rounded-lg text-xs shadow-sm transition-all" id="branch-map-link">
+                            <i class="fa-solid fa-map-location-dot mr-1"></i> Ver Indicaciones de Mapa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VOICES OF COOPERATIVISM (TESTIMONIALS) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cooleche-blue font-bold uppercase tracking-wider text-sm block mb-2">Comunidad y Confianza</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cooleche-dark">Testimonios que avalan nuestra marca</h2>
+                <p class="text-slate-600 mt-4 text-lg">
+                    El valor de la cooperativa se mide en la vida de quienes colaboran día a día con el agro nacional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm leading-relaxed">
+                        "Para mí, Cooleche es sinónimo de estabilidad y seguridad. En momentos de crisis mundiales de precios, la cooperativa siempre se mantuvo firme al lado de nosotros, los pequeños ganaderos, dándonos el apoyo técnico necesario para no rendirnos."
+                    </p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-cooleche-green rounded-full flex items-center justify-center text-white font-bold">
+                            JA
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">Jorge Araúz</h4>
+                            <span class="text-xs text-cooleche-green font-semibold">Ganadero Asociado por 25 años</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm leading-relaxed">
+                        "Soy hija de fundadores de Cooleche y ahora dirijo la finca. Ver que la marca impulsa constantemente capacitaciones, tecnología de punta y el cuidado ecológico de los suelos, me da la certeza de que el legado familiar estará seguro."
+                    </p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-cooleche-blue rounded-full flex items-center justify-center text-white font-bold">
+                            MC
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">María Castillo</h4>
+                            <span class="text-xs text-cooleche-blue font-semibold">Segunda Generación de Asociados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm leading-relaxed">
+                        "Como panameño, consumir alimentos que llevan el respaldo de Cooleche me hace sentir bien. Es saber que mi dinero no va a corporaciones extranjeras, sino que apoya de forma directa al desarrollo rural y a los productores locales chiricanos."
+                    </p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold">
+                            EG
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cooleche-dark text-sm">Eduardo Gómez</h4>
+                            <span class="text-xs text-slate-500 font-semibold">Consumidor Responsable - David</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND CONTACT FORM -->
+    <section id="contacto" class="py-20 bg-slate-50 border-t border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left panel -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-cooleche-blue font-bold uppercase tracking-wider text-sm block">Canal Oficial de Enlace</span>
+                    <h2 class="text-3xl font-extrabold text-cooleche-dark">Contacto e Información Corporativa</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Si desea realizar una consulta institucional, contactarse con nuestro departamento de relaciones públicas, proponer alianzas estratégicas o solicitar información general sobre la cooperativa, por favor escríbanos.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-cooleche-lightblue text-cooleche-blue rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Oficinas Centrales</h4>
+                                <p class="text-xs text-slate-600">Avenida Obaldía, David, Chiriquí, República de Panamá.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-cooleche-lightgreen text-cooleche-green rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Atención Directa</h4>
+                                <p class="text-xs text-slate-600">+507 775-4411 / +507 775-4412</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-yellow-50 text-amber-600 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Contacto Institucional</h4>
+                                <p class="text-xs text-slate-600">info@cooleche.com / comunicacion@cooleche.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-8 border border-slate-200/60 shadow-lg relative">
+                    <form id="cooleche-brand-form" onsubmit="handleBrandFormSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="form-brand-name" class="block text-sm font-bold text-slate-700 mb-1.5">Nombre Completo</label>
+                                <input type="text" id="form-brand-name" required placeholder="Ej. Carlos Mendoza"
+                                    class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-blue focus:border-transparent text-slate-800 font-medium">
+                            </div>
+                            <div>
+                                <label for="form-brand-phone" class="block text-sm font-bold text-slate-700 mb-1.5">Teléfono o WhatsApp</label>
+                                <input type="tel" id="form-brand-phone" required placeholder="Ej. 6611-2233"
+                                    class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-blue focus:border-transparent text-slate-800 font-medium">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="form-brand-email" class="block text-sm font-bold text-slate-700 mb-1.5">Correo Electrónico</label>
+                                <input type="email" id="form-brand-email" required placeholder="ejemplo@correo.com"
+                                    class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-blue focus:border-transparent text-slate-800 font-medium">
+                            </div>
+                            <div>
+                                <label for="form-brand-profile" class="block text-sm font-bold text-slate-700 mb-1.5">Usted se identifica como:</label>
+                                <select id="form-brand-profile" required
+                                    class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-blue focus:border-transparent text-slate-800 font-medium">
+                                    <option value="consumidor">Consumidor Particular</option>
+                                    <option value="empresa">Empresa Aliada / Proveedor</option>
+                                    <option value="estudiante">Estudiante / Investigador</option>
+                                    <option value="prensa">Prensa / Medios de Comunicación</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-brand-subject" class="block text-sm font-bold text-slate-700 mb-1.5">¿Qué información de la Cooperativa solicita?</label>
+                            <select id="form-brand-subject" required
+                                class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-blue focus:border-transparent text-slate-800 font-medium">
+                                <option value="informacion">Información Institucional General</option>
+                                <option value="responsabilidad">Proyectos de Responsabilidad Social</option>
+                                <option value="comunicacion">Consultas de Prensa y Comunicación</option>
+                                <option value="inversiones">Alianzas y Convenios Corporativos</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="form-brand-message" class="block text-sm font-bold text-slate-700 mb-1.5">Mensaje o Solicitud de Información</label>
+                            <textarea id="form-brand-message" rows="4" required placeholder="Escriba aquí sus dudas respecto al modelo cooperativo o su solicitud institucional..."
+                                class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cooleche-blue focus:border-transparent text-slate-800 font-medium"></textarea>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="form-brand-terms" required class="h-4 w-4 text-cooleche-green border-slate-300 rounded focus:ring-cooleche-green">
+                            <label for="form-brand-terms" class="text-xs text-slate-500">Acepto los términos de uso y deseo que mi consulta sea evaluada por el equipo de comunicación de Cooleche S.A.</label>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-cooleche-green hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all text-sm uppercase tracking-wider">
+                            Enviar Consulta <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DIALOG MODAL (REPLACES ALERT) -->
+    <div id="status-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-cooleche-lightgreen text-cooleche-green rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-cooleche-dark mb-2">¡Contacto Enviado con Éxito!</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Estimado(a) <span id="modal-user-name" class="font-bold text-cooleche-blue"></span>, su consulta ha sido registrada con éxito en nuestro sistema de atención institucional. Un representante de nuestro equipo se comunicará con usted en breve.
+                </p>
+                <button onclick="closeModal()" class="w-full py-3 bg-cooleche-blue hover:bg-blue-800 text-white font-bold rounded-xl transition-all">
+                    Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-cooleche-dark text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-12">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center text-white">
+                            <i class="fa-solid fa-cow text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-extrabold tracking-tight text-white block leading-none">COOLECHE</span>
+                            <span class="text-[9px] font-semibold uppercase tracking-widest text-emerald-400">Cooperativa R.L.</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        La Cooperativa de Servicios Múltiples de Productores de Leche de Panamá, R.L. (COOLECHE) lidera el desarrollo del sector primario de Panamá bajo las premisas de la equidad social y la sustentabilidad ambiental.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="https://facebook.com" class="w-9 h-9 bg-white/5 hover:bg-cooleche-blue hover:text-white rounded-lg flex items-center justify-center transition-colors text-slate-400">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" class="w-9 h-9 bg-white/5 hover:bg-cooleche-green hover:text-white rounded-lg flex items-center justify-center transition-colors text-slate-400">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" class="w-9 h-9 bg-white/5 hover:bg-cooleche-blue hover:text-white rounded-lg flex items-center justify-center transition-colors text-slate-400">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Fast Links -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-white">Sobre la Cooperativa</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio Institucional</a></li>
+                        <li><a href="#identidad" class="hover:text-white transition-colors">Nuestra Filosofía y Pilares</a></li>
+                        <li><a href="#historia" class="hover:text-white transition-colors">Hitos de Nuestra Historia</a></li>
+                        <li><a href="#simulador" class="hover:text-white transition-colors">Simulador de Beneficios</a></li>
+                        <li><a href="#sucursales" class="hover:text-white transition-colors">Sucursales y Geografía</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Institutional Links -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-white">Transparencia</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Canales de Comunicación</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Comité de Educación</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Responsabilidad Social</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Informes de Impacto Anual</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Sostenibilidad Ambiental</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Newsletter -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-white font-sans">Boletín Oficial</h3>
+                    <p class="text-xs text-slate-400">Recibe noticias de cooperativismo e informes institucionales.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Tu correo" class="px-3 py-2 bg-slate-800 border border-slate-700 text-xs rounded-l focus:outline-none w-full text-white">
+                        <button onclick="simulateNewsletter()" class="bg-cooleche-green hover:bg-emerald-700 text-white px-3 py-2 rounded-r" aria-label="Suscribirse">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Credits -->
+            <div class="pt-8 border-t border-slate-800/80 text-center flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span class="text-[11px] text-slate-500">© 2026 COOLECHE S.A. Todos los derechos reservados. Desarrollado con dedicación para enaltecer el sector cooperativista y agropecuario de la República de Panamá.</span>
+                <span class="text-[11px] text-slate-500 flex gap-4">
+                    <a href="#contacto" class="hover:underline">Políticas de Privacidad</a>
+                    <a href="#contacto" class="hover:underline">Términos del Portal</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // Toggle Mobile Menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Header dynamic shadow on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'border-b', 'border-slate-200');
+            } else {
+                header.classList.remove('shadow-md', 'border-b', 'border-slate-200');
+            }
+        });
+
+        // Timeline Milestones Data
+        const timelineData = [
+            {
+                tag: "Fundación",
+                title: "1968: El nacimiento del motor cooperativo",
+                text: "En un esfuerzo histórico por regularizar la comercialización de la leche en la provincia de Chiriquí y proteger el sustento del productor, un selecto grupo de ganaderos visionarios fundó la Cooperativa de Productores de Leche de Panamá. Se inicia bajo el lema de la ayuda mutua.",
+                metric1Title: "Sede Inicial",
+                metric1Val: "David, Chiriquí",
+                metric2Title: "Propósito Original",
+                metric2Val: "Justicia comercial para el campo"
+            },
+            {
+                tag: "Crecimiento",
+                title: "1985: Consolidación y Almacenes de Suministro",
+                text: "COOLECHE expande drásticamente su rol de marca al crear los primeros almacenes de insumos agropecuarios colectivos. Esto permitió importar directamente medicamentos, herramientas y fertilizantes, ofreciéndolos al costo para contrarrestar la especulación en el mercado.",
+                metric1Title: "Hito de Impacto",
+                metric1Val: "Apertura de tiendas agro",
+                metric2Title: "Beneficio para el Ganado",
+                metric2Val: "Acceso a medicina de calidad"
+            },
+            {
+                tag: "Industrialización",
+                title: "2005: Autonomía y Producción de Concentrados",
+                text: "Para no depender de costosos alimentos importados, la cooperativa inaugurura su propia planta de balanceado animal de alta tecnología. Cooleche pasa a ser una marca autosuficiente, diseñando nutrición adaptada científicamente al clima panameño.",
+                metric1Title: "Hito Industrial",
+                metric1Val: "Planta de Concentrado Propia",
+                metric2Title: "Capacidad Técnica",
+                metric2Val: "Nutrición a medida del ganado"
+            },
+            {
+                tag: "Actualidad",
+                title: "Hoy: Innovación Ganadera e Impacto Ecológico",
+                text: "En la actualidad, la marca lidera la adopción de ganadería climáticamente inteligente, digitalizando procesos en fincas y proveyendo asistencia para captación de carbono. Cooleche es el estandarte del agro moderno, ético y sostenible de Panamá.",
+                metric1Title: "Liderazgo de Marca",
+                metric1Val: "Ganadería Ecológica",
+                metric2Title: "Socio del País",
+                metric2Val: "Garante de la seguridad alimentaria"
+            }
+        ];
+
+        function selectTimeline(index) {
+            // Update button styles
+            const buttons = document.querySelectorAll('.timeline-btn');
+            buttons.forEach((btn, idx) => {
+                btn.className = "timeline-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:border-cooleche-blue/50 transition-all flex items-center gap-4";
+                
+                // Reset inner marker container color
+                const marker = btn.querySelector('div:first-child');
+                marker.className = "w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center font-extrabold text-lg";
+            });
+
+            const activeBtn = document.getElementById(`tl-btn-${index}`);
+            if (activeBtn) {
+                activeBtn.className = "timeline-btn w-full text-left p-5 rounded-2xl border-2 border-cooleche-blue bg-white shadow-md transition-all flex items-center gap-4";
+                const activeMarker = activeBtn.querySelector('div:first-child');
+                activeMarker.className = "w-12 h-12 rounded-xl bg-cooleche-lightblue text-cooleche-blue flex items-center justify-center font-extrabold text-lg";
+            }
+
+            // Update content display with fade-in effect
+            const data = timelineData[index];
+            const contentArea = document.getElementById('timeline-content-area');
+            
+            contentArea.style.opacity = '0';
+            setTimeout(() => {
+                contentArea.innerHTML = `
+                    <span class="bg-cooleche-lightgreen text-cooleche-green text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">${data.tag}</span>
+                    <h3 class="text-3xl font-extrabold text-cooleche-dark">${data.title}</h3>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        ${data.text}
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 border-t border-slate-100 pt-6">
+                        <div>
+                            <span class="block text-xs text-slate-400 font-medium">${data.metric1Title}</span>
+                            <span class="font-bold text-slate-700 text-sm">${data.metric1Val}</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400 font-medium">${data.metric2Title}</span>
+                            <span class="font-bold text-slate-700 text-sm">${data.metric2Val}</span>
+                        </div>
+                    </div>
+                `;
+                contentArea.style.opacity = '1';
+            }, 150);
+        }
+
+        // Live Cooperative Advantages Simulator
+        function calculateCooperativeImpact() {
+            const numGanado = parseFloat(document.getElementById('sim-asociados').value) || 0;
+            const compraMensual = parseFloat(document.getElementById('sim-compras').value) || 0;
+
+            // Cooleche cooperative discounts save roughly an estimated 10% on generic market retail pricing
+            const ahorroAnualInsumos = (compraMensual * 12) * 0.10;
+            
+            // Value of free veterinary services, farm visits and training based on herd size ($30 USD equivalent value per cow per year)
+            const valorAsistenciaAnual = numGanado * 30;
+
+            const totalRetornoValor = ahorroAnualInsumos + valorAsistenciaAnual;
+
+            // Format numbers to local USD representation
+            document.getElementById('ahorro-compras').innerText = "$" + Math.round(ahorroAnualInsumos).toLocaleString('en-US');
+            document.getElementById('valor-asistencia').innerText = "$" + Math.round(valorAsistenciaAnual).toLocaleString('en-US');
+            document.getElementById('valor-total').innerText = "$" + Math.round(totalRetornoValor).toLocaleString('en-US');
+        }
+
+        // Initialize Simulator on load
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateCooperativeImpact();
+        });
+
+        // Branch Database Mockup
+        const branchData = [
+            {
+                name: "Casa Matriz (David, Chiriquí)",
+                label: "Casa Matriz",
+                address: "Ave. Obaldía, David, Chiriquí, Panamá",
+                phone: "+507 775-4411",
+                hours: "Lunes a Viernes: 7:30 AM - 5:00 PM<br>Sábados: 7:30 AM - 12:00 PM",
+                services: "✓ Oficinas Administrativas Principales<br>✓ Sala de Junta de Directores Cooperados<br>✓ Tienda Agropecuaria Integral<br>✓ Centro de Control de Calidad Láctea",
+                gmaps: "https://maps.google.com/?q=David+Chiriqui+Panama"
+            },
+            {
+                name: "Bugaba (La Concepción)",
+                label: "Sede Bugaba",
+                address: "Vía Boquerón, Bugaba, Chiriquí, Panamá",
+                phone: "+507 770-5231",
+                hours: "Lunes a Viernes: 7:30 AM - 4:30 PM<br>Sábados: 7:30 AM - 12:00 PM",
+                services: "✓ Centro de Despacho de Fertilizantes<br>✓ Oficina de Servicios Técnicos de Campo<br>✓ Sucursal Agropecuaria Auxiliar",
+                gmaps: "https://maps.google.com/?q=Bugaba+Chiriqui+Panama"
+            },
+            {
+                name: "Bajo Boquete",
+                label: "Sede Boquete",
+                address: "Bajo Boquete, Chiriquí, Panamá",
+                phone: "+507 720-1120",
+                hours: "Lunes a Viernes: 8:00 AM - 4:30 PM<br>Sábados: 8:00 AM - 12:00 PM",
+                services: "✓ Insumos de Horticultura y Caficultura<br>✓ Soporte y Enlace a Fincas Cafetaleras<br>✓ Distribución de Fertilizantes",
+                gmaps: "https://maps.google.com/?q=Boquete+Chiriqui+Panama"
+            },
+            {
+                name: "Frontera (Paso Canoas)",
+                label: "Sede Frontera",
+                address: "Entrada a Paso Canoas, Chiriquí, Panamá",
+                phone: "+507 727-4011",
+                hours: "Lunes a Sábado: 8:00 AM - 5:00 PM",
+                services: "✓ Despacho Rápido Fronterizo de Alimentos<br>✓ Oficina de Enlace del Sector de Carne<br>✓ Tienda de Herramientas del Campo",
+                gmaps: "https://maps.google.com/?q=Paso+Canoas+Chiriqui+Panama"
+            }
+        ];
+
+        function selectBranch(index) {
+            // Reset styles on selector items
+            const items = document.querySelectorAll('.branch-item');
+            items.forEach((item, idx) => {
+                item.className = "branch-item p-4 rounded-xl border border-slate-200 hover:border-cooleche-blue cursor-pointer transition-all";
+            });
+
+            // Set active styles
+            const activeItem = document.getElementById(`branch-${index}`);
+            if (activeItem) {
+                activeItem.className = "branch-item p-4 rounded-xl border-2 border-cooleche-blue bg-cooleche-lightblue/30 cursor-pointer transition-all";
+            }
+
+            // Update interactive data block
+            const data = branchData[index];
+            document.getElementById('branch-hours').innerHTML = data.hours;
+            document.getElementById('branch-services').innerHTML = data.services;
+            document.getElementById('map-pin-label').innerText = data.label;
+            document.getElementById('branch-map-link').href = data.gmaps;
+        }
+
+        // Handle Brand Contact Form Submission (Triggers customized Dialog modal)
+        function handleBrandFormSubmit(event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById('form-brand-name').value;
+            
+            // Set name to Modal
+            document.getElementById('modal-user-name').innerText = nameInput;
+            
+            // Open Dialog
+            const modal = document.getElementById('status-modal');
+            modal.classList.remove('hidden');
+
+            // Reset Fields
+            document.getElementById('cooleche-brand-form').reset();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('status-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Mock Newsletter subscription modal
+        function simulateNewsletter() {
+            document.getElementById('modal-user-name').innerText = "Interesado";
+            const modal = document.getElementById('status-modal');
+            modal.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
